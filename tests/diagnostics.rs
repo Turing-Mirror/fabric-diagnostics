@@ -551,8 +551,8 @@ fn every_recipe_key_exists_in_every_nonempty_locale_and_parameters_match() {
     }
     let en = &catalogs.iter().find(|(n, _)| *n == "en-US").unwrap().1;
     for (name, catalog) in &catalogs {
-        if *name != "zh-CN" {
-            assert_eq!(catalog, en, "{name} is an English placeholder");
+        if !matches!(*name, "zh-CN" | "en-US") {
+            assert_ne!(catalog, en, "{name} is still an English placeholder");
         }
     }
     for text in reference.values() {
