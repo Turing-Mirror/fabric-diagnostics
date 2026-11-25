@@ -1,0 +1,1381 @@
+[
+  {
+    "name": "diag.paging_file.positive",
+    "rule": "diag.paging_file",
+    "polarity": "positive",
+    "label": "constructed",
+    "source": "Microsoft ERROR_COMMITMENT_LIMIT plus the local torch DLL wrapper; https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--1300-1699-",
+    "evidence": {
+      "error_id": "fixture/diag.paging_file/positive",
+      "feature": "enginestart",
+      "os_error": 1455,
+      "text": "OSError: [WinError 1455] Error loading \"torch/lib/c10.dll\" or one of its dependencies.",
+      "context": {
+        "operation": "dependency_import"
+      }
+    },
+    "expected": {
+      "code": "diag.paging_file",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.paging_file.negative",
+    "rule": "diag.paging_file",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.paging_file: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on Microsoft ERROR_COMMITMENT_LIMIT plus the local torch DLL wrapper; https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--1300-1699-",
+    "evidence": {
+      "error_id": "fixture/diag.paging_file/negative",
+      "feature": "enginestart",
+      "text": "OSError: [WinError 14550]"
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.disk_full.positive",
+    "rule": "diag.disk_full",
+    "polarity": "positive",
+    "label": "constructed",
+    "source": "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-; ERROR_DISK_FULL.",
+    "evidence": {
+      "error_id": "fixture/diag.disk_full/positive",
+      "feature": "download",
+      "os_error": 112,
+      "text": "The download could not be written.",
+      "context": {
+        "target_disk_path": "F:/cache/model.bin"
+      }
+    },
+    "expected": {
+      "code": "diag.disk_full",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.disk_full.negative",
+    "rule": "diag.disk_full",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.disk_full: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-; ERROR_DISK_FULL.",
+    "evidence": {
+      "error_id": "fixture/diag.disk_full/negative",
+      "feature": "download",
+      "text": "OSError: [WinError 1120]"
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.file_locked.positive",
+    "rule": "diag.file_locked",
+    "polarity": "positive",
+    "label": "constructed",
+    "source": "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-; ERROR_SHARING_VIOLATION.",
+    "evidence": {
+      "error_id": "fixture/diag.file_locked/positive",
+      "feature": "provision",
+      "os_error": 32,
+      "text": "The runtime directory could not be renamed."
+    },
+    "expected": {
+      "code": "diag.file_locked",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.file_locked.negative",
+    "rule": "diag.file_locked",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.file_locked: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-; ERROR_SHARING_VIOLATION.",
+    "evidence": {
+      "error_id": "fixture/diag.file_locked/negative",
+      "feature": "provision",
+      "text": "OSError: [WinError 320]"
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.access_denied.positive",
+    "rule": "diag.access_denied",
+    "polarity": "positive",
+    "label": "constructed",
+    "source": "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-; ERROR_ACCESS_DENIED.",
+    "evidence": {
+      "error_id": "fixture/diag.access_denied/positive",
+      "feature": "importexport",
+      "os_error": 5,
+      "text": "The output could not be saved.",
+      "context": {
+        "operation": "file_write"
+      }
+    },
+    "expected": {
+      "code": "diag.access_denied",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.access_denied.negative",
+    "rule": "diag.access_denied",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.access_denied: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-; ERROR_ACCESS_DENIED.",
+    "evidence": {
+      "error_id": "fixture/diag.access_denied/negative",
+      "feature": "download",
+      "text": "operation failed (os error 50)"
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.oom_gpu.positive",
+    "rule": "diag.oom_gpu",
+    "polarity": "positive",
+    "label": "upstream_source",
+    "source": "GPT-SoVITS-Fabric/app/src-tauri/src/selfcheck.rs OOM fixture; not a new live run.",
+    "evidence": {
+      "error_id": "fixture/diag.oom_gpu/positive",
+      "feature": "training",
+      "stage": "sovits",
+      "text": "torch.cuda.OutOfMemoryError: CUDA out of memory",
+      "job_id": "job-1",
+      "context": {
+        "backend": "cuda",
+        "batch": {
+          "sovits": 4
+        }
+      }
+    },
+    "expected": {
+      "code": "diag.oom_gpu",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.oom_gpu.negative",
+    "rule": "diag.oom_gpu",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.oom_gpu: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on GPT-SoVITS-Fabric/app/src-tauri/src/selfcheck.rs OOM fixture; not a new live run.",
+    "evidence": {
+      "error_id": "fixture/diag.oom_gpu/negative",
+      "feature": "training",
+      "stage": "sovits",
+      "text": "OutOfMemoryError: allocation failed"
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.gpu_allocation.positive",
+    "rule": "diag.gpu_allocation",
+    "polarity": "positive",
+    "label": "upstream_source",
+    "source": "https://docs.nvidia.com/cuda/cublas/index.html; allocation status, not proof of GPU memory exhaustion.",
+    "evidence": {
+      "error_id": "fixture/diag.gpu_allocation/positive",
+      "feature": "synthesis",
+      "text": "RuntimeError: CUBLAS_STATUS_ALLOC_FAILED",
+      "context": {
+        "backend": "cuda"
+      }
+    },
+    "expected": {
+      "code": "diag.gpu_allocation",
+      "confidence": "likely"
+    }
+  },
+  {
+    "name": "diag.gpu_allocation.negative",
+    "rule": "diag.gpu_allocation",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.gpu_allocation: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on https://docs.nvidia.com/cuda/cublas/index.html; allocation status, not proof of GPU memory exhaustion.",
+    "evidence": {
+      "error_id": "fixture/diag.gpu_allocation/negative",
+      "feature": "download",
+      "text": "CUBLAS_STATUS_ALLOC_FAILED"
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.oom_ram.positive",
+    "rule": "diag.oom_ram",
+    "polarity": "positive",
+    "label": "upstream_source",
+    "source": "CPython MemoryError exception class, https://docs.python.org/3/library/exceptions.html#MemoryError; no live failure claimed.",
+    "evidence": {
+      "error_id": "fixture/diag.oom_ram/positive",
+      "feature": "training",
+      "stage": "gpt",
+      "text": "MemoryError",
+      "context": {
+        "backend": "cpu"
+      }
+    },
+    "expected": {
+      "code": "diag.oom_ram",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.oom_ram.negative",
+    "rule": "diag.oom_ram",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.oom_ram: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on CPython MemoryError exception class, https://docs.python.org/3/library/exceptions.html#MemoryError; no live failure claimed.",
+    "evidence": {
+      "error_id": "fixture/diag.oom_ram/negative",
+      "feature": "training",
+      "text": "OutOfMemoryError: allocation failed"
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.dll_load.positive",
+    "rule": "diag.dll_load",
+    "polarity": "positive",
+    "label": "constructed",
+    "source": "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-; ERROR_MOD_NOT_FOUND and RVC-Fabric/Runtime/Lib/site-packages/torch/__init__.py.",
+    "evidence": {
+      "error_id": "fixture/diag.dll_load/positive",
+      "feature": "enginestart",
+      "text": "ImportError: DLL load failed: [WinError 126]",
+      "context": {
+        "operation": "dependency_import"
+      }
+    },
+    "expected": {
+      "code": "diag.dll_load",
+      "confidence": "likely"
+    }
+  },
+  {
+    "name": "diag.dll_load.negative",
+    "rule": "diag.dll_load",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.dll_load: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-; ERROR_MOD_NOT_FOUND and RVC-Fabric/Runtime/Lib/site-packages/torch/__init__.py.",
+    "evidence": {
+      "error_id": "fixture/diag.dll_load/negative",
+      "feature": "enginestart",
+      "text": "ImportError: DLL load failed: [WinError 1455]"
+    },
+    "expected": {
+      "code": "diag.paging_file",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.numpy_abi.positive",
+    "rule": "diag.numpy_abi",
+    "polarity": "positive",
+    "label": "upstream_source",
+    "source": "https://numpy.org/doc/stable/user/troubleshooting-importerror.html",
+    "evidence": {
+      "error_id": "fixture/diag.numpy_abi/positive",
+      "feature": "enginestart",
+      "text": "AttributeError: _ARRAY_API not found",
+      "context": {
+        "operation": "dependency_import"
+      }
+    },
+    "expected": {
+      "code": "diag.numpy_abi",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.numpy_abi.negative",
+    "rule": "diag.numpy_abi",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.numpy_abi: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on https://numpy.org/doc/stable/user/troubleshooting-importerror.html",
+    "evidence": {
+      "error_id": "fixture/diag.numpy_abi/negative",
+      "feature": "enginestart",
+      "text": "librosa and numpy versions were printed above."
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.gpu_unsupported.positive",
+    "rule": "diag.gpu_unsupported",
+    "polarity": "positive",
+    "label": "upstream_source",
+    "source": "CUDA runtime cudaErrorNoKernelImageForDevice; RVC-Fabric/configs/config.py:device_config; https://docs.nvidia.com/cuda/cuda-runtime-api/cuda_runtime_api/group__CUDART__TYPES.html",
+    "evidence": {
+      "error_id": "fixture/diag.gpu_unsupported/positive",
+      "feature": "voicechange",
+      "text": "RuntimeError: CUDA error: no kernel image is available for execution on the device",
+      "context": {
+        "backend": "cuda"
+      }
+    },
+    "expected": {
+      "code": "diag.gpu_unsupported",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.gpu_unsupported.negative",
+    "rule": "diag.gpu_unsupported",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.gpu_unsupported: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on CUDA runtime cudaErrorNoKernelImageForDevice; RVC-Fabric/configs/config.py:device_config; https://docs.nvidia.com/cuda/cuda-runtime-api/cuda_runtime_api/group__CUDART__TYPES.html",
+    "evidence": {
+      "error_id": "fixture/diag.gpu_unsupported/negative",
+      "feature": "voicechange",
+      "text": "Configured graphics card: GTX 1650",
+      "context": {
+        "backend": "cuda"
+      }
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.cuda_driver_missing.positive",
+    "rule": "diag.cuda_driver_missing",
+    "polarity": "positive",
+    "label": "upstream_source",
+    "source": "https://raw.githubusercontent.com/pytorch/pytorch/main/c10/cuda/CUDAFunctions.cpp",
+    "evidence": {
+      "error_id": "fixture/diag.cuda_driver_missing/positive",
+      "feature": "enginestart",
+      "text": "Found no NVIDIA driver on your system.",
+      "context": {
+        "backend": "cuda"
+      }
+    },
+    "expected": {
+      "code": "diag.cuda_driver_missing",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.cuda_driver_missing.negative",
+    "rule": "diag.cuda_driver_missing",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.cuda_driver_missing: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on https://raw.githubusercontent.com/pytorch/pytorch/main/c10/cuda/CUDAFunctions.cpp",
+    "evidence": {
+      "error_id": "fixture/diag.cuda_driver_missing/negative",
+      "feature": "enginestart",
+      "text": "NVIDIA driver version was recorded.",
+      "context": {
+        "backend": "cuda"
+      }
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.cuda_driver_old.positive",
+    "rule": "diag.cuda_driver_old",
+    "polarity": "positive",
+    "label": "upstream_source",
+    "source": "https://raw.githubusercontent.com/pytorch/pytorch/main/c10/cuda/CUDAFunctions.cpp",
+    "evidence": {
+      "error_id": "fixture/diag.cuda_driver_old/positive",
+      "feature": "enginestart",
+      "text": "The NVIDIA driver on your system is too old",
+      "context": {
+        "backend": "cuda"
+      }
+    },
+    "expected": {
+      "code": "diag.cuda_driver_old",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.cuda_driver_old.negative",
+    "rule": "diag.cuda_driver_old",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.cuda_driver_old: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on https://raw.githubusercontent.com/pytorch/pytorch/main/c10/cuda/CUDAFunctions.cpp",
+    "evidence": {
+      "error_id": "fixture/diag.cuda_driver_old/negative",
+      "feature": "enginestart",
+      "text": "Driver information unavailable.",
+      "context": {
+        "backend": "cuda"
+      }
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.torch_cpu_only.positive",
+    "rule": "diag.torch_cpu_only",
+    "polarity": "positive",
+    "label": "upstream_source",
+    "source": "RVC-Fabric/infer/lib/rmvpe.py; torch CUDA initialization message.",
+    "evidence": {
+      "error_id": "fixture/diag.torch_cpu_only/positive",
+      "feature": "synthesis",
+      "text": "AssertionError: Torch not compiled with CUDA enabled",
+      "context": {
+        "backend": "cuda"
+      }
+    },
+    "expected": {
+      "code": "diag.torch_cpu_only",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.torch_cpu_only.negative",
+    "rule": "diag.torch_cpu_only",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.torch_cpu_only: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on RVC-Fabric/infer/lib/rmvpe.py; torch CUDA initialization message.",
+    "evidence": {
+      "error_id": "fixture/diag.torch_cpu_only/negative",
+      "feature": "synthesis",
+      "text": "Torch is using the CPU backend.",
+      "context": {
+        "backend": "cpu"
+      }
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.model_invalid.positive",
+    "rule": "diag.model_invalid",
+    "polarity": "positive",
+    "label": "upstream_source",
+    "source": "https://raw.githubusercontent.com/pytorch/pytorch/main/caffe2/serialize/inline_container.cc; reader error prefix, not a live damaged model.",
+    "evidence": {
+      "error_id": "fixture/diag.model_invalid/positive",
+      "feature": "synthesis",
+      "stage": "load_model",
+      "text": "RuntimeError: PytorchStreamReader failed reading zip archive",
+      "context": {
+        "operation": "model_load",
+        "resource_id": "catalog-model-1"
+      }
+    },
+    "expected": {
+      "code": "diag.model_invalid",
+      "confidence": "likely"
+    }
+  },
+  {
+    "name": "diag.model_invalid.negative",
+    "rule": "diag.model_invalid",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.model_invalid: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on https://raw.githubusercontent.com/pytorch/pytorch/main/caffe2/serialize/inline_container.cc; reader error prefix, not a live damaged model.",
+    "evidence": {
+      "error_id": "fixture/diag.model_invalid/negative",
+      "feature": "download",
+      "text": "unexpected eof"
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.model_archive.positive",
+    "rule": "diag.model_archive",
+    "polarity": "positive",
+    "label": "upstream_source",
+    "source": "RVC-Fabric/app/src/lib/errorActions.ts:CODE_ACTIONS and infer/lib/safe_load.py:check_voice_ckpt.",
+    "evidence": {
+      "error_id": "fixture/diag.model_archive/positive",
+      "feature": "voicechange",
+      "source_code": "sts.model_is_archive",
+      "text": "The selected file is a training checkpoint."
+    },
+    "expected": {
+      "code": "diag.model_archive",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.model_archive.negative",
+    "rule": "diag.model_archive",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.model_archive: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on RVC-Fabric/app/src/lib/errorActions.ts:CODE_ACTIONS and infer/lib/safe_load.py:check_voice_ckpt.",
+    "evidence": {
+      "error_id": "fixture/diag.model_archive/negative",
+      "feature": "voicechange",
+      "source_code": "sts.model_is_archive_extra",
+      "text": "Selected a model."
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.resource_missing.positive",
+    "rule": "diag.resource_missing",
+    "polarity": "positive",
+    "label": "upstream_source",
+    "source": "Both apps app/src/lib/errorActions.ts:CODE_ACTIONS; source message code is preserved.",
+    "evidence": {
+      "error_id": "fixture/diag.resource_missing/positive",
+      "feature": "training",
+      "source_code": "msg.train.pretrained_missing",
+      "text": "Required resource is missing.",
+      "context": {
+        "resource_id": "training-pretrained"
+      }
+    },
+    "expected": {
+      "code": "diag.resource_missing",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.resource_missing.negative",
+    "rule": "diag.resource_missing",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.resource_missing: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on Both apps app/src/lib/errorActions.ts:CODE_ACTIONS; source message code is preserved.",
+    "evidence": {
+      "error_id": "fixture/diag.resource_missing/negative",
+      "feature": "training",
+      "source_code": "train.pretrained_missing_extra",
+      "text": "Resource validation failed."
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.dataset_invalid.positive",
+    "rule": "diag.dataset_invalid",
+    "polarity": "positive",
+    "label": "upstream_source",
+    "source": "RVC-Fabric/Runtime/Lib/site-packages/torch/utils/data/sampler.py:RandomSampler.",
+    "evidence": {
+      "error_id": "fixture/diag.dataset_invalid/positive",
+      "feature": "training",
+      "stage": "sovits",
+      "text": "ValueError: num_samples should be a positive integer value, but got num_samples=0"
+    },
+    "expected": {
+      "code": "diag.dataset_invalid",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.dataset_invalid.negative",
+    "rule": "diag.dataset_invalid",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.dataset_invalid: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on RVC-Fabric/Runtime/Lib/site-packages/torch/utils/data/sampler.py:RandomSampler.",
+    "evidence": {
+      "error_id": "fixture/diag.dataset_invalid/negative",
+      "feature": "training",
+      "stage": "prepare",
+      "text": "configuration: num_samples=0"
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.audio_unreadable.positive",
+    "rule": "diag.audio_unreadable",
+    "polarity": "positive",
+    "label": "upstream_source",
+    "source": "https://raw.githubusercontent.com/libsndfile/libsndfile/master/src/sndfile.c",
+    "evidence": {
+      "error_id": "fixture/diag.audio_unreadable/positive",
+      "feature": "annotation",
+      "stage": "decode",
+      "text": "LibsndfileError: Format not recognised.",
+      "context": {
+        "operation": "audio_decode"
+      }
+    },
+    "expected": {
+      "code": "diag.audio_unreadable",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.audio_unreadable.negative",
+    "rule": "diag.audio_unreadable",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.audio_unreadable: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on https://raw.githubusercontent.com/libsndfile/libsndfile/master/src/sndfile.c",
+    "evidence": {
+      "error_id": "fixture/diag.audio_unreadable/negative",
+      "feature": "annotation",
+      "stage": "decode",
+      "text": "ImportError: cannot import librosa",
+      "context": {
+        "operation": "dependency_import"
+      }
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.ffmpeg_missing.positive",
+    "rule": "diag.ffmpeg_missing",
+    "polarity": "positive",
+    "label": "constructed",
+    "source": "RVC-Fabric/infer/lib/audio.py:load_audio and tools/pymss/separator.py:check_ffmpeg_installed; executable provenance distinguishes it from a missing input.",
+    "evidence": {
+      "error_id": "fixture/diag.ffmpeg_missing/positive",
+      "feature": "separation",
+      "stage": "decode",
+      "text": "FileNotFoundError: [WinError 2] The system cannot find the file specified",
+      "context": {
+        "executable": "F:/runtime/ffmpeg.exe"
+      }
+    },
+    "expected": {
+      "code": "diag.ffmpeg_missing",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.ffmpeg_missing.negative",
+    "rule": "diag.ffmpeg_missing",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.ffmpeg_missing: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on RVC-Fabric/infer/lib/audio.py:load_audio and tools/pymss/separator.py:check_ffmpeg_installed; executable provenance distinguishes it from a missing input.",
+    "evidence": {
+      "error_id": "fixture/diag.ffmpeg_missing/negative",
+      "feature": "separation",
+      "text": "FileNotFoundError: input.wav",
+      "os_error": 2,
+      "context": {
+        "executable": "python.exe"
+      }
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.sample_rate.positive",
+    "rule": "diag.sample_rate",
+    "polarity": "positive",
+    "label": "upstream_source",
+    "source": "https://raw.githubusercontent.com/PortAudio/portaudio/master/src/common/pa_front.c:Pa_GetErrorText",
+    "evidence": {
+      "error_id": "fixture/diag.sample_rate/positive",
+      "feature": "recording",
+      "stage": "device_open",
+      "text": "PortAudioError: Invalid sample rate",
+      "context": {
+        "operation": "device_open",
+        "sample_rate": 12345
+      }
+    },
+    "expected": {
+      "code": "diag.sample_rate",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.sample_rate.negative",
+    "rule": "diag.sample_rate",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.sample_rate: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on https://raw.githubusercontent.com/PortAudio/portaudio/master/src/common/pa_front.c:Pa_GetErrorText",
+    "evidence": {
+      "error_id": "fixture/diag.sample_rate/negative",
+      "feature": "recording",
+      "stage": "device_open",
+      "text": "configuration: sample_rate=48000",
+      "context": {
+        "operation": "device_open"
+      }
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.audio_channels.positive",
+    "rule": "diag.audio_channels",
+    "polarity": "positive",
+    "label": "upstream_source",
+    "source": "https://raw.githubusercontent.com/PortAudio/portaudio/master/src/common/pa_front.c:Pa_GetErrorText",
+    "evidence": {
+      "error_id": "fixture/diag.audio_channels/positive",
+      "feature": "realtimevoicechange",
+      "stage": "stream",
+      "text": "PortAudioError: Invalid number of channels",
+      "context": {
+        "operation": "device_open"
+      }
+    },
+    "expected": {
+      "code": "diag.audio_channels",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.audio_channels.negative",
+    "rule": "diag.audio_channels",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.audio_channels: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on https://raw.githubusercontent.com/PortAudio/portaudio/master/src/common/pa_front.c:Pa_GetErrorText",
+    "evidence": {
+      "error_id": "fixture/diag.audio_channels/negative",
+      "feature": "recording",
+      "stage": "device_open",
+      "text": "configuration: channels=2",
+      "context": {
+        "operation": "device_open"
+      }
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.device_missing.positive",
+    "rule": "diag.device_missing",
+    "polarity": "positive",
+    "label": "upstream_source",
+    "source": "https://raw.githubusercontent.com/PortAudio/portaudio/master/src/common/pa_front.c:Pa_GetErrorText",
+    "evidence": {
+      "error_id": "fixture/diag.device_missing/positive",
+      "feature": "recording",
+      "stage": "device_open",
+      "text": "PortAudioError: Invalid device",
+      "context": {
+        "operation": "device_open"
+      }
+    },
+    "expected": {
+      "code": "diag.device_missing",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.device_missing.negative",
+    "rule": "diag.device_missing",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.device_missing: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on https://raw.githubusercontent.com/PortAudio/portaudio/master/src/common/pa_front.c:Pa_GetErrorText",
+    "evidence": {
+      "error_id": "fixture/diag.device_missing/negative",
+      "feature": "recording",
+      "stage": "device_open",
+      "text": "filename: Invalid device.wav",
+      "context": {
+        "operation": "device_open"
+      }
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.device_unavailable.positive",
+    "rule": "diag.device_unavailable",
+    "polarity": "positive",
+    "label": "upstream_source",
+    "source": "https://raw.githubusercontent.com/PortAudio/portaudio/master/src/common/pa_front.c:Pa_GetErrorText",
+    "evidence": {
+      "error_id": "fixture/diag.device_unavailable/positive",
+      "feature": "realtimevoicechange",
+      "stage": "stream",
+      "text": "PortAudioError: Device unavailable",
+      "context": {
+        "operation": "device_open"
+      }
+    },
+    "expected": {
+      "code": "diag.device_unavailable",
+      "confidence": "likely"
+    }
+  },
+  {
+    "name": "diag.device_unavailable.negative",
+    "rule": "diag.device_unavailable",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.device_unavailable: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on https://raw.githubusercontent.com/PortAudio/portaudio/master/src/common/pa_front.c:Pa_GetErrorText",
+    "evidence": {
+      "error_id": "fixture/diag.device_unavailable/negative",
+      "feature": "recording",
+      "stage": "device_open",
+      "text": "WASAPI and ASIO devices were listed.",
+      "context": {
+        "operation": "device_open"
+      }
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.audio_host.positive",
+    "rule": "diag.audio_host",
+    "polarity": "positive",
+    "label": "upstream_source",
+    "source": "https://raw.githubusercontent.com/PortAudio/portaudio/master/src/common/pa_front.c:Pa_GetErrorText; root cause stays unknown, not busy.",
+    "evidence": {
+      "error_id": "fixture/diag.audio_host/positive",
+      "feature": "recording",
+      "stage": "device_open",
+      "text": "PortAudioError: Unanticipated host error",
+      "context": {
+        "operation": "device_open"
+      }
+    },
+    "expected": {
+      "code": "diag.audio_host",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.audio_host.negative",
+    "rule": "diag.audio_host",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.audio_host: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on https://raw.githubusercontent.com/PortAudio/portaudio/master/src/common/pa_front.c:Pa_GetErrorText; root cause stays unknown, not busy.",
+    "evidence": {
+      "error_id": "fixture/diag.audio_host/negative",
+      "feature": "recording",
+      "stage": "device_open",
+      "text": "PortAudioError: cannot open stream",
+      "context": {
+        "operation": "device_open"
+      }
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.native_crash.positive",
+    "rule": "diag.native_crash",
+    "polarity": "positive",
+    "label": "constructed",
+    "source": "RVC-Fabric/app/src-tauri/src/crash.rs:status_key; 0xC0000094 does not identify an ASIO driver.",
+    "evidence": {
+      "error_id": "fixture/diag.native_crash/positive",
+      "feature": "enginestart",
+      "exit_code": -1073741676,
+      "text": "The engine exited without a protocol message."
+    },
+    "expected": {
+      "code": "diag.native_crash",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.native_crash.negative",
+    "rule": "diag.native_crash",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.native_crash: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on RVC-Fabric/app/src-tauri/src/crash.rs:status_key; 0xC0000094 does not identify an ASIO driver.",
+    "evidence": {
+      "error_id": "fixture/diag.native_crash/negative",
+      "feature": "enginestart",
+      "exit_code": 1,
+      "text": "Registered driver: rthdasio64.dll"
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.port_in_use.positive",
+    "rule": "diag.port_in_use",
+    "polarity": "positive",
+    "label": "constructed",
+    "source": "https://learn.microsoft.com/en-us/windows/win32/winsock/windows-sockets-error-codes-2; WSAEADDRINUSE.",
+    "evidence": {
+      "error_id": "fixture/diag.port_in_use/positive",
+      "feature": "enginestart",
+      "stage": "listen",
+      "os_error": 10048,
+      "text": "Server startup failed.",
+      "context": {
+        "operation": "socket_bind"
+      }
+    },
+    "expected": {
+      "code": "diag.port_in_use",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.port_in_use.negative",
+    "rule": "diag.port_in_use",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.port_in_use: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on https://learn.microsoft.com/en-us/windows/win32/winsock/windows-sockets-error-codes-2; WSAEADDRINUSE.",
+    "evidence": {
+      "error_id": "fixture/diag.port_in_use/negative",
+      "feature": "download",
+      "os_error": 10048,
+      "text": "A request failed.",
+      "context": {
+        "operation": "download"
+      }
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.cpu_half.positive",
+    "rule": "diag.cpu_half",
+    "polarity": "positive",
+    "label": "upstream_source",
+    "source": "RVC-Fabric/infer/lib/rmvpe.py and infer/lib/rtrvc.py; exact CPU/half/JIT failure, not a GPU model heuristic.",
+    "evidence": {
+      "error_id": "fixture/diag.cpu_half/positive",
+      "feature": "voicechange",
+      "text": "Jit is not supported on the CPU for half floating point",
+      "context": {
+        "backend": "cpu",
+        "precision": "fp16"
+      }
+    },
+    "expected": {
+      "code": "diag.cpu_half",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.cpu_half.negative",
+    "rule": "diag.cpu_half",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.cpu_half: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on RVC-Fabric/infer/lib/rmvpe.py and infer/lib/rtrvc.py; exact CPU/half/JIT failure, not a GPU model heuristic.",
+    "evidence": {
+      "error_id": "fixture/diag.cpu_half/negative",
+      "feature": "voicechange",
+      "text": "Jit is not supported on the CPU for half floating point",
+      "context": {
+        "backend": "cpu",
+        "precision": "fp32"
+      }
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.download_hash.positive",
+    "rule": "diag.download_hash",
+    "polarity": "positive",
+    "label": "constructed",
+    "source": "RVC-Fabric/app/src-tauri/src/download.rs:explain_error and GPT-SoVITS-Fabric/app/src-tauri/src/download.rs:explain_error; corrected scoped fixture, not a reproduced failure. Explicit failed verification is required.",
+    "evidence": {
+      "error_id": "fixture/diag.download_hash/positive",
+      "feature": "download",
+      "stage": "verify",
+      "text": "sha256 mismatch",
+      "context": {
+        "operation": "verify_resource"
+      }
+    },
+    "expected": {
+      "code": "diag.download_hash",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.download_hash.negative",
+    "rule": "diag.download_hash",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.download_hash: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on RVC-Fabric/app/src-tauri/src/download.rs:explain_error and GPT-SoVITS-Fabric/app/src-tauri/src/download.rs:explain_error; corrected scoped fixture, not a reproduced failure. Explicit failed verification is required.",
+    "evidence": {
+      "error_id": "fixture/diag.download_hash/negative",
+      "feature": "download",
+      "text": "signature=stored; sha256=0123456789abcdef"
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.network_dns.positive",
+    "rule": "diag.network_dns",
+    "polarity": "positive",
+    "label": "constructed",
+    "source": "https://learn.microsoft.com/en-us/windows/win32/winsock/windows-sockets-error-codes-2; WSAHOST_NOT_FOUND.",
+    "evidence": {
+      "error_id": "fixture/diag.network_dns/positive",
+      "feature": "download",
+      "os_error": 11001,
+      "text": "Address lookup failed."
+    },
+    "expected": {
+      "code": "diag.network_dns",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.network_dns.negative",
+    "rule": "diag.network_dns",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.network_dns: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on https://learn.microsoft.com/en-us/windows/win32/winsock/windows-sockets-error-codes-2; WSAHOST_NOT_FOUND.",
+    "evidence": {
+      "error_id": "fixture/diag.network_dns/negative",
+      "feature": "download",
+      "text": "DNS configuration was printed."
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.network_tls.positive",
+    "rule": "diag.network_tls",
+    "polarity": "positive",
+    "label": "upstream_source",
+    "source": "https://docs.rs/rustls/latest/src/rustls/error.rs.html; also verified in cached rustls-0.23.46/src/error.rs:987.",
+    "evidence": {
+      "error_id": "fixture/diag.network_tls/positive",
+      "feature": "download",
+      "text": "invalid peer certificate: UnknownIssuer"
+    },
+    "expected": {
+      "code": "diag.network_tls",
+      "confidence": "likely"
+    }
+  },
+  {
+    "name": "diag.network_tls.negative",
+    "rule": "diag.network_tls",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.network_tls: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on https://docs.rs/rustls/latest/src/rustls/error.rs.html; also verified in cached rustls-0.23.46/src/error.rs:987.",
+    "evidence": {
+      "error_id": "fixture/diag.network_tls/negative",
+      "feature": "download",
+      "text": "A certificate file was selected."
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.network_timeout.positive",
+    "rule": "diag.network_timeout",
+    "polarity": "positive",
+    "label": "constructed",
+    "source": "https://learn.microsoft.com/en-us/windows/win32/winsock/windows-sockets-error-codes-2; WSAETIMEDOUT.",
+    "evidence": {
+      "error_id": "fixture/diag.network_timeout/positive",
+      "feature": "download",
+      "os_error": 10060,
+      "text": "A connection could not be completed."
+    },
+    "expected": {
+      "code": "diag.network_timeout",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.network_timeout.negative",
+    "rule": "diag.network_timeout",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.network_timeout: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on https://learn.microsoft.com/en-us/windows/win32/winsock/windows-sockets-error-codes-2; WSAETIMEDOUT.",
+    "evidence": {
+      "error_id": "fixture/diag.network_timeout/negative",
+      "feature": "download",
+      "text": "timeout=30"
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.network_reset.positive",
+    "rule": "diag.network_reset",
+    "polarity": "positive",
+    "label": "constructed",
+    "source": "https://learn.microsoft.com/en-us/windows/win32/winsock/windows-sockets-error-codes-2; WSAECONNRESET.",
+    "evidence": {
+      "error_id": "fixture/diag.network_reset/positive",
+      "feature": "download",
+      "os_error": 10054,
+      "text": "The transfer ended early."
+    },
+    "expected": {
+      "code": "diag.network_reset",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.network_reset.negative",
+    "rule": "diag.network_reset",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.network_reset: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on https://learn.microsoft.com/en-us/windows/win32/winsock/windows-sockets-error-codes-2; WSAECONNRESET.",
+    "evidence": {
+      "error_id": "fixture/diag.network_reset/negative",
+      "feature": "download",
+      "text": "reset settings was requested"
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.network_unreachable.positive",
+    "rule": "diag.network_unreachable",
+    "polarity": "positive",
+    "label": "constructed",
+    "source": "https://learn.microsoft.com/en-us/windows/win32/winsock/windows-sockets-error-codes-2; WSAECONNREFUSED does not prove whose network failed.",
+    "evidence": {
+      "error_id": "fixture/diag.network_unreachable/positive",
+      "feature": "download",
+      "os_error": 10061,
+      "text": "The connection was refused."
+    },
+    "expected": {
+      "code": "diag.network_unreachable",
+      "confidence": "likely"
+    }
+  },
+  {
+    "name": "diag.network_unreachable.negative",
+    "rule": "diag.network_unreachable",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.network_unreachable: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on https://learn.microsoft.com/en-us/windows/win32/winsock/windows-sockets-error-codes-2; WSAECONNREFUSED does not prove whose network failed.",
+    "evidence": {
+      "error_id": "fixture/diag.network_unreachable/negative",
+      "feature": "download",
+      "text": "error sending request"
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.http_not_found.positive",
+    "rule": "diag.http_not_found",
+    "polarity": "positive",
+    "label": "constructed",
+    "source": "RVC-Fabric/app/src-tauri/src/download.rs:explain_error and GPT-SoVITS-Fabric/app/src-tauri/src/download.rs:explain_error; corrected scoped fixture, not a reproduced failure. A missing resource is distinct from authentication.",
+    "evidence": {
+      "error_id": "fixture/diag.http_not_found/positive",
+      "feature": "download",
+      "http_status": 404,
+      "text": "HTTP request failed."
+    },
+    "expected": {
+      "code": "diag.http_not_found",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.http_not_found.negative",
+    "rule": "diag.http_not_found",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.http_not_found: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on RVC-Fabric/app/src-tauri/src/download.rs:explain_error and GPT-SoVITS-Fabric/app/src-tauri/src/download.rs:explain_error; corrected scoped fixture, not a reproduced failure. A missing resource is distinct from authentication.",
+    "evidence": {
+      "error_id": "fixture/diag.http_not_found/negative",
+      "feature": "download",
+      "text": "HTTP 4040"
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.http_auth.positive",
+    "rule": "diag.http_auth",
+    "polarity": "positive",
+    "label": "constructed",
+    "source": "RVC-Fabric/app/src-tauri/src/download.rs:explain_error and GPT-SoVITS-Fabric/app/src-tauri/src/download.rs:explain_error; corrected scoped fixture, not a reproduced failure. A rejected access request is distinct from a missing resource.",
+    "evidence": {
+      "error_id": "fixture/diag.http_auth/positive",
+      "feature": "store",
+      "http_status": 403,
+      "text": "HTTP request failed."
+    },
+    "expected": {
+      "code": "diag.http_auth",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.http_auth.negative",
+    "rule": "diag.http_auth",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.http_auth: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on RVC-Fabric/app/src-tauri/src/download.rs:explain_error and GPT-SoVITS-Fabric/app/src-tauri/src/download.rs:explain_error; corrected scoped fixture, not a reproduced failure. A rejected access request is distinct from a missing resource.",
+    "evidence": {
+      "error_id": "fixture/diag.http_auth/negative",
+      "feature": "store",
+      "text": "HTTP 4030"
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.http_rate_limit.positive",
+    "rule": "diag.http_rate_limit",
+    "polarity": "positive",
+    "label": "constructed",
+    "source": "RVC-Fabric/app/src-tauri/src/download.rs:explain_error and GPT-SoVITS-Fabric/app/src-tauri/src/download.rs:explain_error; corrected scoped fixture, not a reproduced failure. Rate limiting is distinct from generic 4xx.",
+    "evidence": {
+      "error_id": "fixture/diag.http_rate_limit/positive",
+      "feature": "download",
+      "http_status": 429,
+      "text": "HTTP request failed."
+    },
+    "expected": {
+      "code": "diag.http_rate_limit",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.http_rate_limit.negative",
+    "rule": "diag.http_rate_limit",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.http_rate_limit: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on RVC-Fabric/app/src-tauri/src/download.rs:explain_error and GPT-SoVITS-Fabric/app/src-tauri/src/download.rs:explain_error; corrected scoped fixture, not a reproduced failure. Rate limiting is distinct from generic 4xx.",
+    "evidence": {
+      "error_id": "fixture/diag.http_rate_limit/negative",
+      "feature": "download",
+      "text": "status: 4290"
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.http_client.positive",
+    "rule": "diag.http_client",
+    "polarity": "positive",
+    "label": "constructed",
+    "source": "RVC-Fabric/app/src-tauri/src/download.rs:explain_error and GPT-SoVITS-Fabric/app/src-tauri/src/download.rs:explain_error; corrected scoped fixture, not a reproduced failure. Other client responses retain a separate category.",
+    "evidence": {
+      "error_id": "fixture/diag.http_client/positive",
+      "feature": "store",
+      "http_status": 400,
+      "text": "HTTP request failed."
+    },
+    "expected": {
+      "code": "diag.http_client",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.http_client.negative",
+    "rule": "diag.http_client",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.http_client: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on RVC-Fabric/app/src-tauri/src/download.rs:explain_error and GPT-SoVITS-Fabric/app/src-tauri/src/download.rs:explain_error; corrected scoped fixture, not a reproduced failure. Other client responses retain a separate category.",
+    "evidence": {
+      "error_id": "fixture/diag.http_client/negative",
+      "feature": "download",
+      "http_status": 403,
+      "text": "HTTP request failed."
+    },
+    "expected": {
+      "code": "diag.http_auth",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.http_server.positive",
+    "rule": "diag.http_server",
+    "polarity": "positive",
+    "label": "constructed",
+    "source": "RVC-Fabric/app/src-tauri/src/download.rs:explain_error and GPT-SoVITS-Fabric/app/src-tauri/src/download.rs:explain_error; corrected scoped fixture, not a reproduced failure. Server failures retain a separate category.",
+    "evidence": {
+      "error_id": "fixture/diag.http_server/positive",
+      "feature": "update",
+      "http_status": 503,
+      "text": "HTTP request failed."
+    },
+    "expected": {
+      "code": "diag.http_server",
+      "confidence": "confirmed"
+    }
+  },
+  {
+    "name": "diag.http_server.negative",
+    "rule": "diag.http_server",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.http_server: reject misleading, incomplete, out-of-scope or over-broad evidence. Based on RVC-Fabric/app/src-tauri/src/download.rs:explain_error and GPT-SoVITS-Fabric/app/src-tauri/src/download.rs:explain_error; corrected scoped fixture, not a reproduced failure. Server failures retain a separate category.",
+    "evidence": {
+      "error_id": "fixture/diag.http_server/negative",
+      "feature": "update",
+      "text": "HTTP 5000"
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  }
+]
