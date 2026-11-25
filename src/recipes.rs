@@ -93,10 +93,10 @@ impl Remedy {
 pub(crate) fn title_key(feature: Feature, stage: Option<&str>) -> &'static str {
     if feature == Feature::Training {
         match stage.map(str::to_ascii_lowercase).as_deref() {
-            Some("sovits") => return "diag.title.training.sovits",
-            Some("gpt") => return "diag.title.training.gpt",
-            Some("format") => return "diag.title.training.format",
-            Some("prepare") => return "diag.title.training.prepare",
+            Some("sovits") => return "diag.title.trainingSovits",
+            Some("gpt") => return "diag.title.trainingGpt",
+            Some("format") => return "diag.title.trainingFormat",
+            Some("prepare") => return "diag.title.trainingPrepare",
             _ => {}
         }
     }

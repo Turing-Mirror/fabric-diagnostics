@@ -438,13 +438,15 @@ fn unknown_titles_cover_every_feature_and_training_stage_without_leaking_scripts
             feature == Feature::Download
         );
     }
-    for stage in ["sovits", "gpt", "format", "prepare"] {
+    for (stage, key) in [
+        ("sovits", "diag.title.trainingSovits"),
+        ("gpt", "diag.title.trainingGpt"),
+        ("format", "diag.title.trainingFormat"),
+        ("prepare", "diag.title.trainingPrepare"),
+    ] {
         let mut e = Evidence::new(Feature::Training, stage);
         e.stage = Some(stage.into());
-        assert_eq!(
-            diagnose(&e).title.key,
-            format!("diag.title.training.{stage}")
-        );
+        assert_eq!(diagnose(&e).title.key, key);
     }
     let mut e = Evidence::new(Feature::Training, "unknown-stage");
     e.stage = Some("s1_train.py".into());
