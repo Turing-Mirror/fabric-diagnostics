@@ -102,5 +102,9 @@
   "diag.title.trainingSovits": "SoVITS 訓練未能完成。",
   "diag.title.tts": "文字轉語音未能完成。",
   "diag.title.update": "軟體更新未能完成。",
-  "diag.title.voicechange": "語音轉換未能完成。"
+  "diag.title.voicechange": "語音轉換未能完成。",
+  "diag.title.provisionVbcable": "虛擬音效卡安裝未完成。",
+  "diag.step.vbcableRetry": "重新啟動電腦後，在「設定」的「裝置與音訊」中重新安裝虛擬音效卡。系統跳出系統管理員確認時，請選擇「是」。",
+  "diag.cause.micPermission": "Windows 的隱私權設定不允許桌面應用程式使用麥克風。",
+  "diag.step.micPermission": "開啟 Windows「設定」中的「隱私權與安全性」，進入「麥克風」，開啟「麥克風存取」和「允許桌面應用程式存取您的麥克風」。"
 }

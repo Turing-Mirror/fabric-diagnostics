@@ -102,5 +102,9 @@
   "diag.title.trainingSovits": "SoVITS の学習を完了できませんでした。",
   "diag.title.tts": "テキスト読み上げを完了できませんでした。",
   "diag.title.update": "ソフトの更新を完了できませんでした。",
-  "diag.title.voicechange": "音声変換を完了できませんでした。"
+  "diag.title.voicechange": "音声変換を完了できませんでした。",
+  "diag.title.provisionVbcable": "仮想サウンドカードのインストールが完了しませんでした。",
+  "diag.step.vbcableRetry": "PC を再起動してから、「設定」の「デバイスとオーディオ」で仮想サウンドカードを再インストールしてください。管理者の確認が表示されたら「はい」を選択してください。",
+  "diag.cause.micPermission": "Windows のプライバシー設定により、デスクトップアプリがマイクを使用できません。",
+  "diag.step.micPermission": "Windows の「設定」で「プライバシーとセキュリティ」の「マイク」を開き、「マイクへのアクセス」と「デスクトップ アプリがマイクにアクセスできるようにする」をオンにしてください。"
 }

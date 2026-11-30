@@ -102,5 +102,9 @@
   "diag.title.trainingSovits": "No se pudo completar el entrenamiento de SoVITS.",
   "diag.title.tts": "No se pudo completar la conversión de texto a voz.",
   "diag.title.update": "No se pudo completar la actualización del programa.",
-  "diag.title.voicechange": "No se pudo completar la conversión de voz."
+  "diag.title.voicechange": "No se pudo completar la conversión de voz.",
+  "diag.title.provisionVbcable": "La instalación de la tarjeta de sonido virtual no ha finalizado.",
+  "diag.step.vbcableRetry": "Reinicie el equipo y vuelva a instalar la tarjeta de sonido virtual desde Dispositivos y audio en Ajustes. Cuando Windows solicite la aprobación del administrador, seleccione Sí.",
+  "diag.cause.micPermission": "La configuración de privacidad de Windows no permite que las aplicaciones de escritorio usen el micrófono.",
+  "diag.step.micPermission": "Abra Privacidad y seguridad en la Configuración de Windows, vaya a Micrófono y active Acceso al micrófono y Permitir que las aplicaciones de escritorio accedan al micrófono."
 }

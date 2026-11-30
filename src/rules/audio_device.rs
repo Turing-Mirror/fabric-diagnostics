@@ -33,6 +33,13 @@ pub(super) const RULES: &[Rule] = &[
         Remedy::Devices,
     ),
     Rule::new(
+        "diag.mic_permission",
+        "audio_device",
+        Confidence::Likely,
+        Some("diag.cause.micPermission"),
+        Remedy::MicPermission,
+    ),
+    Rule::new(
         "diag.audio_host",
         "audio_device",
         Confidence::Unknown,
@@ -64,8 +71,14 @@ pub(super) fn detect(e: &Evidence, text: &FailureText, pass: Pass) -> Option<&'s
         Some(&RULES[2])
     } else if text.has("device unavailable") {
         Some(&RULES[3])
-    } else if text.has("unanticipated host error") {
+    } else if text.any(&["e_accessdenied", "0x80070005", "access is denied"]) {
+        // WASAPI returns E_ACCESSDENIED when Windows privacy settings block
+        // desktop apps from the microphone.
         Some(&RULES[4])
+    } else if text.any(&["audclnt_e_device_in_use", "mmsyserr_allocated"]) {
+        Some(&RULES[3])
+    } else if text.has("unanticipated host error") {
+        Some(&RULES[5])
     } else {
         None
     }

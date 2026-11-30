@@ -10,6 +10,7 @@ pub(crate) mod faiss;
 mod ffmpeg;
 mod filesystem;
 mod gpu_memory;
+mod installer;
 mod memory;
 mod models;
 mod native_crash;
@@ -78,6 +79,7 @@ pub fn catalog() -> Vec<&'static Rule> {
         port::RULES,
         precision::RULES,
         network::RULES,
+        installer::RULES,
     ]
     .into_iter()
     .flatten()
@@ -88,6 +90,7 @@ type Detector = fn(&Evidence, &FailureText, Pass) -> Option<&'static Rule>;
 
 pub(crate) fn find(e: &Evidence, text: &FailureText) -> Option<&'static Rule> {
     let detectors: &[Detector] = &[
+        installer::detect,
         paging::detect,
         filesystem::detect,
         network::detect,

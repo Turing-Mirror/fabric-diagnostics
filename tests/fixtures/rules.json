@@ -1377,5 +1377,81 @@
       "code": "diag.unknown",
       "confidence": "unknown"
     }
+  },
+  {
+    "name": "diag.mic_permission.positive",
+    "rule": "diag.mic_permission",
+    "polarity": "positive",
+    "label": "constructed",
+    "source": "WASAPI IAudioClient::Initialize returns E_ACCESSDENIED (0x80070005) when Windows microphone privacy blocks desktop apps; PortAudio reports it as an unanticipated host error.",
+    "evidence": {
+      "error_id": "fixture/diag.mic_permission/positive",
+      "feature": "recording",
+      "stage": "record",
+      "text": "PortAudioError: Error opening InputStream: Unanticipated host error [PaErrorCode -9999]: 'E_ACCESSDENIED' [Windows WASAPI error -2147024891]",
+      "context": {
+        "operation": "device_open"
+      }
+    },
+    "expected": {
+      "code": "diag.mic_permission",
+      "confidence": "likely"
+    }
+  },
+  {
+    "name": "diag.mic_permission.negative",
+    "rule": "diag.mic_permission",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.mic_permission: WASAPI listing text without an access error is not a permission failure.",
+    "evidence": {
+      "error_id": "fixture/diag.mic_permission/negative",
+      "feature": "recording",
+      "stage": "record",
+      "text": "Windows WASAPI input devices were listed; Access settings were not changed.",
+      "context": {
+        "operation": "device_open"
+      }
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.vbcable_setup.positive",
+    "rule": "diag.vbcable_setup",
+    "polarity": "positive",
+    "label": "real_log",
+    "source": "RVC Fabric ticket 26112802: VBCABLE_Setup_x64.exe -i -h exited with -65536.",
+    "evidence": {
+      "error_id": "fixture/diag.vbcable_setup/positive",
+      "feature": "provision",
+      "stage": "vbcable",
+      "text": "VB-Cable setup exited with code -65536 (0xFFFF0000)",
+      "exit_code": -65536
+    },
+    "expected": {
+      "code": "diag.vbcable_setup",
+      "confidence": "unknown"
+    }
+  },
+  {
+    "name": "diag.vbcable_setup.negative",
+    "rule": "diag.vbcable_setup",
+    "polarity": "negative",
+    "label": "constructed",
+    "source": "Regression guard for diag.vbcable_setup: other provision stages keep the generic diagnosis.",
+    "evidence": {
+      "error_id": "fixture/diag.vbcable_setup/negative",
+      "feature": "provision",
+      "stage": "runtime",
+      "text": "installer exited with code 2",
+      "exit_code": 2
+    },
+    "expected": {
+      "code": "diag.unknown",
+      "confidence": "unknown"
+    }
   }
 ]

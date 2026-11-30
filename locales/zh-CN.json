@@ -102,5 +102,9 @@
   "diag.title.trainingSovits": "SoVITS 训练未能完成。",
   "diag.title.tts": "文字转语音未能完成。",
   "diag.title.update": "软件更新未能完成。",
-  "diag.title.voicechange": "语音转换未能完成。"
+  "diag.title.voicechange": "语音转换未能完成。",
+  "diag.title.provisionVbcable": "虚拟声卡安装未完成。",
+  "diag.step.vbcableRetry": "重启电脑后，在「设置」的「设备与音频」中重新安装虚拟声卡。系统弹出管理员确认时，请选择「是」。",
+  "diag.cause.micPermission": "Windows 的隐私设置不允许桌面应用使用麦克风。",
+  "diag.step.micPermission": "打开 Windows「设置」中的「隐私和安全性」，进入「麦克风」，开启「麦克风访问权限」和「允许桌面应用访问麦克风」。"
 }

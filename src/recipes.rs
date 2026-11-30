@@ -28,6 +28,8 @@ pub(crate) enum Remedy {
     RefreshResource,
     Access,
     Wait,
+    MicPermission,
+    Vbcable,
 }
 
 pub(crate) const EXTRA_KEYS: &[&str] = &[
@@ -78,6 +80,8 @@ impl Remedy {
             Self::AudioFile => &["diag.step.audioFile"],
             Self::SampleRate => &["diag.step.devices", "diag.step.sampleRate"],
             Self::Devices => &["diag.step.devices"],
+            Self::MicPermission => &["diag.step.micPermission", "diag.step.devices"],
+            Self::Vbcable => &["diag.step.vbcableRetry"],
             Self::Engine => &["diag.step.engineHelp"],
             Self::Port => &["diag.step.port"],
             Self::Redownload => &["diag.step.redownload"],
@@ -111,6 +115,9 @@ pub(crate) fn title_key(feature: Feature, stage: Option<&str>) -> &'static str {
         Feature::Tts => "diag.title.tts",
         Feature::Download => "diag.title.download",
         Feature::Update => "diag.title.update",
+        Feature::Provision if stage.is_some_and(|s| s.eq_ignore_ascii_case("vbcable")) => {
+            "diag.title.provisionVbcable"
+        }
         Feature::Provision => "diag.title.provision",
         Feature::EngineStart => "diag.title.enginestart",
         Feature::ImportExport => "diag.title.importexport",
@@ -302,6 +309,12 @@ pub(crate) fn apply(remedy: Remedy, e: &Evidence, d: &mut Diagnostic) {
             },
         ),
         Remedy::Access => step(d, "diag.step.access"),
+        Remedy::MicPermission => {
+            step(d, "diag.step.micPermission");
+            step(d, "diag.step.devices");
+            d.actions.push(Action::OpenDeviceSettings {});
+        }
+        Remedy::Vbcable => step(d, "diag.step.vbcableRetry"),
         Remedy::Wait => step(d, "diag.step.wait"),
     }
 }
@@ -323,6 +336,7 @@ pub(crate) fn required_keys() -> BTreeSet<&'static str> {
     for stage in ["sovits", "gpt", "format", "prepare"] {
         keys.insert(title_key(Feature::Training, Some(stage)));
     }
+    keys.insert(title_key(Feature::Provision, Some("vbcable")));
     for rule in crate::rules::catalog() {
         if let Some(cause) = rule.cause_key {
             keys.insert(cause);

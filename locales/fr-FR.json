@@ -102,5 +102,9 @@
   "diag.title.trainingSovits": "L'entraînement SoVITS n'a pas pu être terminé.",
   "diag.title.tts": "La synthèse texte vers parole n'a pas pu être terminée.",
   "diag.title.update": "La mise à jour du logiciel n'a pas pu être terminée.",
-  "diag.title.voicechange": "La conversion vocale n'a pas pu être terminée."
+  "diag.title.voicechange": "La conversion vocale n'a pas pu être terminée.",
+  "diag.title.provisionVbcable": "L’installation de la carte son virtuelle n’a pas abouti.",
+  "diag.step.vbcableRetry": "Redémarrez l’ordinateur, puis réinstallez la carte son virtuelle depuis Appareils et audio dans les Paramètres. Lorsque Windows demande l’approbation de l’administrateur, sélectionnez Oui.",
+  "diag.cause.micPermission": "Les paramètres de confidentialité de Windows n’autorisent pas les applications de bureau à utiliser le microphone.",
+  "diag.step.micPermission": "Ouvrez Confidentialité et sécurité dans les Paramètres de Windows, accédez à Microphone, puis activez Accès au microphone et Autoriser les applications de bureau à accéder à votre microphone."
 }

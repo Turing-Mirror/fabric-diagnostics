@@ -102,5 +102,9 @@
   "diag.title.trainingSovits": "SoVITS training did not finish.",
   "diag.title.tts": "Text to speech did not finish.",
   "diag.title.update": "The software update did not finish.",
-  "diag.title.voicechange": "Voice conversion did not finish."
+  "diag.title.voicechange": "Voice conversion did not finish.",
+  "diag.title.provisionVbcable": "Virtual sound card installation did not finish.",
+  "diag.step.vbcableRetry": "Restart the computer, then install the virtual sound card again from Devices and audio in Settings. When Windows asks for administrator approval, select Yes.",
+  "diag.cause.micPermission": "Windows privacy settings do not allow desktop apps to use the microphone.",
+  "diag.step.micPermission": "Open Privacy & security in Windows Settings, go to Microphone, and turn on Microphone access and Let desktop apps access your microphone."
 }
